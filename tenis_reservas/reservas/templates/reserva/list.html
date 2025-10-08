@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+  <h2>{% if user.is_staff %}Todas as Reservas{% else %}Minhas Reservas{% endif %}</h2>
+  <a href="{% url 'reserva_create' %}" class="btn-primary">+ Nova Reserva</a>
+</div>
+
+{% if object_list %}
+  <ul style="list-style: none; padding: 0">
+    {% for r in object_list %}
+      <li>
+        <div style="display: flex; justify-content: space-between; align-items: center; background-color: white; padding: 1rem; border-radius: 1rem; margin-bottom: 1rem">
+          <div>
+            <a href="{% url 'reserva_detail' r.pk %}" style="font-size: 1.1rem; font-weight: 600;">
+              {{ r.quadra.nome }}
+            </a>
+            <div style="color: #666; margin-top: 0.25rem;">
+              {{ r.data|date:"d/m/Y" }} • {{ r.hora_inicio|time:"H:i" }}–{{ r.hora_fim|time:"H:i" }}
+              <span style="color: {% if r.status == 'ATIVA' %}#28a745{% else %}#dc3545{% endif %}; margin-left: 1rem;">
+                {{ r.get_status_display }}
+              </span>
+            </div>
+            {% if user.is_staff %}
+              <div style="color: #888; font-size: 0.9rem;">
+                Usuário: {{ r.usuario.first_name|default:r.usuario.username }}
+              </div>
+            {% endif %}
+          </div>
+          {% if user.is_staff or r.usuario_id == user.id %}
+            <div>
+              <a href="{% url 'reserva_update' r.pk %}" style="color: #007bff; margin-right: 1rem;">Editar</a>
+              <a href="{% url 'reserva_delete' r.pk %}" style="color: #dc3545;">Excluir</a>
+            </div>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div style="text-align: center; padding: 3rem; color: #666;">
+    <p>Nenhuma reserva encontrada.</p>
+    <a href="{% url 'reserva_create' %}" class="btn-primary">Fazer Primeira Reserva</a>
+  </div>
+{% endif %}
+{% endblock %}

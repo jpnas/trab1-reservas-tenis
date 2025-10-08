@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if object %}Editar{% else %}Nova{% endif %} Reserva</h2>
+<form method="post">{% csrf_token %}
+  {% if form.non_field_errors %}
+  <div class="message message-error">
+    {{ form.non_field_errors|join:"<br>"|safe }}
+  </div>
+  {% endif %}
+  <div class="form-group">
+    <label for="{{ form.quadra.id_for_label }}">Quadra:</label>
+    {{ form.quadra }}
+    {% if form.quadra.errors %}
+      <div class="error">{{ form.quadra.errors.0 }}</div>
+    {% endif %}
+  </div>
+  
+  <div class="form-group">
+    <label for="{{ form.data.id_for_label }}">Data:</label>
+    {{ form.data }}
+    {% if form.data.errors %}
+      <div class="error">{{ form.data.errors.0 }}</div>
+    {% endif %}
+  </div>
+  
+  <div class="form-group">
+    <label for="{{ form.hora_inicio.id_for_label }}">Hora de Início:</label>
+    {{ form.hora_inicio }}
+    {% if form.hora_inicio.errors %}
+      <div class="error">{{ form.hora_inicio.errors.0 }}</div>
+    {% endif %}
+  </div>
+  
+  <div class="form-group">
+    <label for="{{ form.hora_fim.id_for_label }}">Hora de Fim:</label>
+    {{ form.hora_fim }}
+    {% if form.hora_fim.errors %}
+      <div class="error">{{ form.hora_fim.errors.0 }}</div>
+    {% endif %}
+  </div>
+  
+  {% if form.observacao %}
+  <div class="form-group">
+    <label for="{{ form.observacao.id_for_label }}">Observação:</label>
+    {{ form.observacao }}
+    {% if form.observacao.errors %}
+      <div class="error">{{ form.observacao.errors.0 }}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+  
+  <button type="submit">Salvar Reserva</button>
+  <a href="{% url 'reserva_list' %}" class="btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Quadras</h2>
+{% if user.is_staff %}
+  <p><a href="{% url 'quadra_create' %}">+ Nova quadra</a></p>
+{% endif %}
+<ul>
+  {% for q in object_list %}
+    <li style="margin-bottom: 1rem;">
+      <strong>{{ q.nome }}</strong>
+      {% if q.horario_funcionamento %}
+        <br><small style="color: #666;">Horário: {{ q.horario_funcionamento }}</small>
+      {% else %}
+        <br><small style="color: #999; font-style: italic;">Horário não definido</small>
+      {% endif %}
+      {% if user.is_staff %}
+        — <a href="{% url 'quadra_update' q.pk %}">editar</a>
+        — <a href="{% url 'quadra_delete' q.pk %}">excluir</a>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>Nenhuma quadra cadastrada.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

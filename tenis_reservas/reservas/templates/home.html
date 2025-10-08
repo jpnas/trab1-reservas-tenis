@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Início – Reservas{% endblock %}
+{% block content %}
+<div class="home-content">
+  <h2>Bem-vindo ao Sistema de Reservas de Tênis!</h2>
+  
+  {% if not user.is_authenticated %}
+    <div style="margin-top: 2rem;">
+      <a href="{% url 'register' %}" class="btn-primary">Criar Conta</a>
+      <a href="{% url 'login' %}" class="btn-secondary">Fazer Login</a>
+    </div>
+  {% else %}
+    <div style="margin-top: 2rem;">
+      <a href="{% url 'quadra_list' %}" class="btn-primary">Ver Quadras</a>
+      <a href="{% url 'reserva_list' %}" class="btn-secondary">Minhas Reservas</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
