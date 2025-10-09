@@ -59,7 +59,7 @@ header nav span {
   background: none;
   border: none;
   color: white;
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
   font: inherit;
   padding: 0;

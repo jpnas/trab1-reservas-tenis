@@ -15,7 +15,7 @@
     {% if user.is_authenticated %}
       <a href="{% url 'reserva_list' %}">Minhas reservas</a>
       <span>Olá, {{ user.first_name|default:user.username }}!</span>
-      <form method="post" action="{% url 'logout' %}" style="display: inline; padding: 0">
+      <form method="post" action="{% url 'logout' %}" style="display: inline; padding: 0; background: none; border: none;">
         {% csrf_token %}
         <button type="submit" class="logout-btn" style="margin: 0">Sair</button>
       </form>
