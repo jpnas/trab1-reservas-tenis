@@ -19,6 +19,12 @@ Este é um sistema web desenvolvido em Django para gerenciamento de reservas de 
 - **Horários de Funcionamento**: Definir horários de funcionamento das quadras
 - **Controle de Conflitos**: Sistema automático de verificação de conflitos
 
+### O que funciona e o que não funciona
+Todas as funcionalidades presentes no site funcionam, mas algumas funcionalidades e validações foram deixadas de fora:
+- Alteração de senha
+- Limite de 1h por reserva, e de uma reserva por dia
+- O usuário não toma erro ao tentar reservar numa data anterior ao dia atual
+
 ## Tecnologias Utilizadas
 
 - **Backend**: Django 5.2.7
@@ -140,36 +146,37 @@ tenis_reservas/
 
 ## Instalação e Configuração
 
-### Pré-requisitos
-- Python 3.11+
-- pip (gerenciador de pacotes Python)
+### Opção 1: Usando Docker (Recomendado)
 
-### Instalação
-1. Clone o repositório
-2. Crie um ambiente virtual:
+#### Pré-requisitos
+- Docker instalado na máquina
+- Docker Desktop (Windows/Mac) ou Docker Engine (Linux)
+
+#### Instalação com Docker
+1. Clone o repositório ou baixe o projeto
+2. Navegue até a pasta do projeto:
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # Linux/Mac
-   # ou
-   .venv\Scripts\activate     # Windows
+   cd trab1-reservas-tenis
    ```
-3. Instale as dependências:
+3. Construa a imagem Docker:
    ```bash
-   pip install -r requirements.txt
+   docker build -t trab1-reservas-tenis:latest .
    ```
-4. Execute as migrações:
+4. Execute o container:
    ```bash
-   python manage.py migrate
-   ```
-5. Crie um superusuário:
-   ```bash
-   python manage.py createsuperuser
-   ```
-6. Execute o servidor:
-   ```bash
-   python manage.py runserver
+   docker run -p 8000:8000 trab1-reservas-tenis:latest
    ```
 
-### Acesso
+#### Acesso
+- **Sistema**: http://localhost:8000
+- **Admin**: http://localhost:8000/admin
+
+#### Admin User
+- **Login**: admin
+- **Senha**: admin123
+
+Para testar a view do user comum, crie uma conta nova em "Criar Conta", na página inicial.
+
+#### Acesso
 - **Sistema**: http://127.0.0.1:8000
 - **Admin**: http://127.0.0.1:8000/admin
