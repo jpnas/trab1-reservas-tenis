@@ -146,8 +146,6 @@ tenis_reservas/
 
 ## Instalação e Configuração
 
-### Opção 1: Usando Docker (Recomendado)
-
 #### Pré-requisitos
 - Docker instalado na máquina
 - Docker Desktop (Windows/Mac) ou Docker Engine (Linux)
