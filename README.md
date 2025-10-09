@@ -176,7 +176,3 @@ tenis_reservas/
 - **Senha**: admin123
 
 Para testar a view do user comum, crie uma conta nova em "Criar Conta", na página inicial.
-
-#### Acesso
-- **Sistema**: http://127.0.0.1:8000
-- **Admin**: http://127.0.0.1:8000/admin
